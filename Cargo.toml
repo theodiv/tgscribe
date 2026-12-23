@@ -1,0 +1,67 @@
+[package]
+name = "tgscribe"
+version = "0.0.0"
+edition.workspace = true
+rust-version.workspace = true
+description = "Telegram Bot API message converter for Markdown, HTML, and plain text"
+readme = "README.md"
+repository.workspace = true
+license.workspace = true
+keywords = ["commonmark", "entities", "markdownv2", "telegram-bot", "text-splitting"]
+categories = ["command-line-utilities", "parser-implementations", "text-processing"]
+include = ["/src/**", "/Cargo.toml", "/README.md", "/LICENSE*"]
+autotests = false
+
+[features]
+default = ["cli"]
+cli = []
+
+[[bin]]
+name = "tgscribe"
+path = "src/main.rs"
+required-features = ["cli"]
+
+[[test]]
+name = "api"
+path = "tests/api/main.rs"
+
+[[test]]
+name = "cli"
+path = "tests/cli/main.rs"
+required-features = ["cli"]
+
+[lints]
+workspace = true
+
+[workspace]
+members = [".", "bindings/python"]
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.85"
+repository = "https://github.com/theodiv/tgscribe"
+license = "MIT OR Apache-2.0"
+
+[workspace.dependencies]
+
+[workspace.lints.clippy]
+allow_attributes = "warn"
+allow_attributes_without_reason = "warn"
+dbg_macro = "warn"
+expect_used = "warn"
+incompatible_msrv = "warn"
+missing_errors_doc = "warn"
+missing_panics_doc = "warn"
+mod_module_files = "warn"
+panic = "warn"
+print_stderr = "warn"
+print_stdout = "warn"
+todo = "warn"
+unimplemented = "warn"
+unwrap_used = "warn"
+
+[workspace.lints.rust]
+missing_docs = "warn"
+rust_2018_idioms = { level = "warn", priority = -1 }
+unreachable_pub = "warn"
+unsafe_code = "forbid"
