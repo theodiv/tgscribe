@@ -3,6 +3,7 @@
 Turn any text into messages Telegram never refuses.
 
 [![MSRV: 1.85+](https://img.shields.io/badge/dynamic/toml?url=https://raw.githubusercontent.com/theodiv/tgscribe/main/Cargo.toml&query=$.workspace.package['rust-version']&style=flat-square&label=MSRV)](https://www.rust-lang.org/tools/install)
+[![CI](https://img.shields.io/github/actions/workflow/status/theodiv/tgscribe/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/theodiv/tgscribe/actions/workflows/ci.yml)
 
 ---
 
