@@ -5,7 +5,16 @@ version = 4
 [[package]]
 name = "tgscribe"
 version = "0.0.0"
+dependencies = [
+ "verdigram",
+]
 
 [[package]]
 name = "tgscribe-python"
 version = "0.0.0"
+
+[[package]]
+name = "verdigram"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "47e7f92e0a8dc0bf8809f15e3f7690a2803fab6666286add354b207ee815b795"
