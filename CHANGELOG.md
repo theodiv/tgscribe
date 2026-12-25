@@ -6,3 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+### Added
+
+- Add `convert`, which converts a text into messages for the Bot API from the
+  `Source` and `Target` that `Options` names.
+- Add `Source::Plain`, which reads a text with every character as written.
+- Add `Target::Entities`, which gives each message's `text` with no parse mode.

@@ -14,6 +14,37 @@ release is `0.1.0`; the
 [changelog](https://github.com/theodiv/tgscribe/blob/main/CHANGELOG.md) records
 every change until then.
 
+## Overview
+
+TGScribe converts plain text into messages for Telegram's Bot API, each in the
+form a bot passes to `sendMessage`. It serves the developers of bots and scripts
+that relay text they did not write, such as an LLM's reply or a CI job's result.
+Sending each message stays with the caller.
+
+## Features
+
+- **No escaping to get wrong** — a plain text goes out with no parse mode, so no
+  character of it, `<` and `*` included, can fail a request with
+  `can't parse entities`.
+- **Offline** — a conversion needs no token and opens no connection.
+
+## Example
+
+A plain text becomes one message, every character as written:
+
+```rust
+use tgscribe::{Error, Options, Source, Target, convert};
+
+fn main() -> Result<(), Error> {
+    let options = Options::new(Source::Plain, Target::Entities);
+    let conversion = convert("Deploy finished: CPU < 80% on *all* nodes", &options)?;
+
+    let texts: Vec<&str> = conversion.messages().iter().map(|m| m.text()).collect();
+    assert_eq!(texts, ["Deploy finished: CPU < 80% on *all* nodes"]);
+    Ok(())
+}
+```
+
 ## Requirements
 
 Rust 1.85 or later. No runtime dependencies.
@@ -22,6 +53,8 @@ Rust 1.85 or later. No runtime dependencies.
 
 - [Command Line](https://github.com/theodiv/tgscribe/blob/main/docs/cli.md) —
   the command line: its usage, what it reads and writes, and its exit codes.
+- [Behavior](https://github.com/theodiv/tgscribe/blob/main/docs/behavior.md) —
+  what a conversion does with its input, and what its result guarantees.
 - [Compatibility](https://github.com/theodiv/tgscribe/blob/main/docs/compatibility.md)
   — what a release may change, and what stays stable.
 
