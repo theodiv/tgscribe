@@ -2,6 +2,7 @@ use crate::encode;
 use crate::error::Error;
 use crate::fit;
 use crate::lower;
+use crate::model::Diagnostic;
 use crate::model::canonical::canonicalize;
 use crate::parse;
 
@@ -23,7 +24,8 @@ impl<'a> From<&'a str> for Input<'a> {
 #[non_exhaustive]
 pub enum Source {
     /// Plain text, each character read as written, markup characters
-    /// included.
+    /// included, but each line ending, a carriage return and a line feed or
+    /// either alone, read as a line feed.
     Plain,
 }
 
@@ -55,13 +57,22 @@ impl Options {
 #[non_exhaustive]
 pub struct Conversion {
     messages: Vec<Message>,
+    diagnostics: Vec<Diagnostic>,
 }
 
 impl Conversion {
-    /// Returns the messages in the order a bot sends them, none for an empty
-    /// text.
+    /// Returns the messages in the order a bot sends them, none when nothing
+    /// remains to send.
     pub fn messages(&self) -> &[Message] {
         &self.messages
+    }
+
+    /// Returns the conversion's diagnostics in input order: one for each
+    /// character it replaced or dropped, other than the line endings it read
+    /// as line feeds and the spaces and line feeds it trimmed from the text's
+    /// ends, and one for each text it made no message of.
+    pub fn diagnostics(&self) -> &[Diagnostic] {
+        &self.diagnostics
     }
 }
 
@@ -104,8 +115,14 @@ pub fn convert<'a>(input: impl Into<Input<'a>>, options: &Options) -> Result<Con
         Source::Plain => parse::plain(text),
     };
     let formatted = lower::document(document);
+    let (canonical, mut diagnostics) = canonicalize(formatted);
 
-    let messages = fit::split(canonicalize(formatted))
+    let (parts, dropped) = fit::split(canonical);
+    if let Some(dropped) = dropped {
+        let at = diagnostics.partition_point(|earlier| earlier.position() <= dropped.position());
+        diagnostics.insert(at, dropped);
+    }
+    let messages = parts
         .into_iter()
         .map(|part| match options.target {
             Target::Entities => Message {
@@ -113,5 +130,9 @@ pub fn convert<'a>(input: impl Into<Input<'a>>, options: &Options) -> Result<Con
             },
         })
         .collect();
-    Ok(Conversion { messages })
+
+    Ok(Conversion {
+        messages,
+        diagnostics,
+    })
 }

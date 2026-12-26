@@ -30,9 +30,11 @@ The maintainer aims for these targets:
   links, mentions, or formatting the source never held, or fail the request. A
   plain text goes out as an `entities` message with no parse mode, so the server
   reads none of it as markup.
-- **Text exposure** — a converter that reached the network, wrote files, or kept
-  state could expose the text it reads. A conversion opens no connection, writes
-  no file, and keeps nothing between calls.
+- **Text exposure** — a converter that reached the network, wrote files, kept
+  state, or quoted its input in a diagnostic could expose the text it reads. A
+  conversion opens no connection, writes no file, and keeps nothing between
+  calls, and a diagnostic quotes none of the text, naming each character it
+  reports by its code point.
 - **Crashes** — a panic on input would end the bot or the script that converts
   it. Each failure an input causes is an error, never a panic, and the lints
   refuse `unwrap`, `expect`, and `panic!` outside the tests.
@@ -60,6 +62,7 @@ The maintainer aims for these targets:
 - **Send no parse mode** with an `entities` message: turn off any default parse
   mode the bot's library applies, which would read the text as markup.
 - **Cap the text** a bot takes from others before converting it: a conversion
-  takes a text of any size, and its memory grows with the text.
+  takes a text of any size, and its memory grows with the text and with its
+  diagnostics, which can number one for each character.
 - **Pin the version** in automated deployments, and read the changelog before
   upgrading.

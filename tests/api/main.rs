@@ -3,4 +3,5 @@
 #[path = "../oracle/mod.rs"]
 mod oracle;
 
+mod names;
 mod plain;
