@@ -32,6 +32,7 @@ mod parse;
 
 pub use conversion::{Conversion, Input, Message, Options, Source, Target, convert};
 pub use error::Error;
+pub use model::{Code, Diagnostic};
 
 #[cfg(doctest)]
 #[doc = include_str!("../README.md")]

@@ -1,10 +1,13 @@
 use crate::model::canonical::Canonical;
+use crate::model::{Change, Code, Diagnostic};
 
-pub(crate) fn split(text: Canonical) -> Vec<Canonical> {
-    // The server refuses an empty text, so it makes no message.
+pub(crate) fn split(text: Canonical) -> (Vec<Canonical>, Option<Diagnostic>) {
     if text.is_empty() {
-        Vec::new()
+        (Vec::new(), None)
+    } else if text.is_blank() {
+        let diagnostic = Diagnostic::new(Code::BlankText, Change::Unsent, text.start());
+        (Vec::new(), Some(diagnostic))
     } else {
-        vec![text]
+        (vec![text], None)
     }
 }

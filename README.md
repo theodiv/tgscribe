@@ -26,11 +26,14 @@ Sending each message stays with the caller.
 - **No escaping to get wrong** — a plain text goes out with no parse mode, so no
   character of it, `<` and `*` included, can fail a request with
   `can't parse entities`.
+- **Read back as sent** — a text goes out in the form the Bot API server keeps,
+  so the bot reads each message back exactly as it sent it, and diagnostics name
+  the characters changed on the way, such as a tab.
 - **Offline** — a conversion needs no token and opens no connection.
 
 ## Example
 
-A plain text becomes one message, every character as written:
+This plain text becomes one message, every character as written:
 
 ```rust
 use tgscribe::{Error, Options, Source, Target, convert};
