@@ -17,11 +17,11 @@ Options:
 
 ## Exit Codes
 
-| Code | Meaning                                     |
-| ---- | ------------------------------------------- |
-| `0`  | The command completed                       |
-| `1`  | An unexpected failure, reported in one line |
-| `2`  | The arguments are invalid                   |
+| Code | Meaning                                                                            |
+| ---- | ---------------------------------------------------------------------------------- |
+| `0`  | The command completed                                                              |
+| `1`  | A failure to write standard output, or an unexpected failure, reported in one line |
+| `2`  | The arguments are invalid                                                          |
 
 ## Diagnostics
 
