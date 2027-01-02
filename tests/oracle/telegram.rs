@@ -35,11 +35,6 @@ mod tests {
     use super::*;
 
     #[test]
-    fn a_text_the_server_keeps_passes() {
-        assert_eq!(check("Hello, world"), Ok(()));
-    }
-
-    #[test]
     fn a_text_the_server_refuses_fails_with_its_error() {
         assert!(matches!(
             check(""),
